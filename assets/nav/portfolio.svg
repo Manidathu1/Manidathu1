@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="240" height="76" viewBox="0 0 240 76">
+
+  <rect width="240" height="76" fill="#030C16"/>
+
+  <defs>
+    <filter id="glow" x="-100%" y="-100%"
+            width="300%" height="300%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <style>
+    @media(prefers-reduced-motion:no-preference){
+      .pulse{animation:pulse 2s infinite}
+    }
+    @keyframes pulse{
+      50%{opacity:.3}
+    }
+  </style>
+
+  <!-- AM monogram -->
+
+  <path d="M12 42L28 18L35 42M19 33H32
+           M38 42L44 18L52 34L65 18L59 42"
+        stroke="#A7F3E4"
+        stroke-width="4"
+        fill="none"
+        stroke-linejoin="round"/>
+
+  <text x="151" y="34"
+        font-family="Arial,sans-serif"
+        font-size="21"
+        font-weight="700"
+        text-anchor="middle"
+        fill="#F0F6FC">Portfolio ↗</text>
+
+  <path d="M64 36H77L96 55H240"
+        stroke="#65D6BE"
+        stroke-width="1.5"
+        fill="none"/>
+
+  <path d="M150 55V76"
+        stroke="#65D6BE"
+        stroke-width="1.5"/>
+
+  <circle cx="150" cy="55" r="11"
+          fill="#65D6BE"
+          filter="url(#glow)"
+          class="pulse"/>
+
+  <circle cx="150" cy="55" r="5"
+          fill="#A7FFEB"/>
+
+</svg>
