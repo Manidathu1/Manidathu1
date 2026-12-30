@@ -5,48 +5,13 @@
 <!--               DATA ENGINEER                             -->
 <!--                                                         -->
 <!-- ======================================================= -->
+<!-- ======================================================= -->
+<!-- AM / INTEGRATED AI NAVIGATION                           -->
+<!-- ======================================================= -->
 
 <div align="center">
 
-<sub>
-
-**AM**
-
-&nbsp; / &nbsp;
-
-<a href="https://manidathu.pages.dev/">PORTFOLIO ↗</a>
-
-&nbsp; / &nbsp;
-
-<a href="#engineering-impact">IMPACT</a>
-
-&nbsp; / &nbsp;
-
-<a href="#featured-projects">PROJECTS</a>
-
-&nbsp; / &nbsp;
-
-<a href="#technology-ecosystem">STACK</a>
-
-&nbsp; / &nbsp;
-
-<a href="#github-analytics">ANALYTICS</a>
-
-&nbsp; / &nbsp;
-
-<a href="#connect">CONTACT</a>
-
-</sub>
-
-<br/><br/>
-
-<!-- ===================================================== -->
-<!-- AI INTELLIGENCE ENGINE                               -->
-<!-- ===================================================== -->
-
-<img src="./assets/pulse.svg"
-     width="100%"
-     alt="AI Intelligence Engine — Neural Network and Medallion Architecture"/>
+<a href="https://manidathu.pages.dev/"><img src="./assets/nav/portfolio.svg" width="20%" alt="Portfolio"/></a><a href="#engineering-impact"><img src="./assets/nav/impact.svg" width="16%" alt="Impact"/></a><a href="#featured-projects"><img src="./assets/nav/projects.svg" width="16%" alt="Projects"/></a><a href="#technology-ecosystem"><img src="./assets/nav/stack.svg" width="16%" alt="Stack"/></a><a href="#github-analytics"><img src="./assets/nav/analytics.svg" width="16%" alt="Analytics"/></a><a href="#connect"><img src="./assets/nav/contact.svg" width="16%" alt="Contact"/></a><br/><img src="./assets/pulse.svg" width="100%" alt="AI Intelligence Engine — Neural Network and Medallion Architecture"/>
 
 <br/><br/>
 
