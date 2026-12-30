@@ -525,7 +525,147 @@ Implemented automated validation, source-to-target reconciliation and error hand
 
 ## Featured projects
 
-### 01 — FMCG Data Engineering Lakehouse
+### 01 — Banking Transactions Lakehouse
+
+<img src="https://img.shields.io/badge/FEATURED_PROJECT-0F766E?style=flat-square" alt="Featured Project"/>
+<img src="https://img.shields.io/badge/DOMAIN-BANKING-8A632D?style=flat-square&labelColor=0E151B" alt="Banking"/>
+<img src="https://img.shields.io/badge/PLATFORM-DATABRICKS-62528A?style=flat-square&labelColor=0E151B" alt="Databricks"/>
+
+An end-to-end banking data engineering project that transforms inconsistent transaction records into governed, analytics-ready Delta tables using Medallion Architecture.
+
+<div align="center">
+
+<table>
+<tr>
+
+<td align="center" width="210">
+
+<sub>TRANSACTIONS</sub>
+
+<h2>2,025</h2>
+
+</td>
+
+<td align="center" width="210">
+
+<sub>CUSTOMERS</sub>
+
+<h2>120</h2>
+
+</td>
+
+<td align="center" width="210">
+
+<sub>PRODUCTS</sub>
+
+<h2>30</h2>
+
+</td>
+
+<td align="center" width="210">
+
+<sub>NOTEBOOKS</sub>
+
+<h2>04</h2>
+
+</td>
+
+</tr>
+</table>
+
+</div>
+
+#### Architecture
+
+```mermaid
+flowchart TD
+
+    A[Banking Transactions] --> D[Bronze Layer]
+    B[Customer Data] --> D
+    C[Product Data] --> D
+
+    D --> E[Silver Layer]
+    E --> F{Data Validation}
+
+    F -->|Valid| G[Gold Layer]
+    F -->|Invalid| H[Quarantine Table]
+
+    G --> I[Daily Revenue]
+    G --> J[Customer Segments]
+    G --> K[Top Products]
+
+    classDef bronze fill:#643E2A,stroke:#C98D64,color:#FFFFFF
+    classDef silver fill:#334155,stroke:#B8C9DC,color:#FFFFFF
+    classDef gold fill:#59451E,stroke:#D9B77A,color:#FFFFFF
+    classDef source fill:#123B42,stroke:#65D6BE,color:#FFFFFF
+    classDef error fill:#542E38,stroke:#F48B97,color:#FFFFFF
+    classDef validation fill:#382E56,stroke:#A89BDA,color:#FFFFFF
+
+    class A,B,C,I,J,K source
+    class D bronze
+    class E silver
+    class G gold
+    class H error
+    class F validation
+```
+
+<details>
+
+<summary><b>🔍 Explore engineering implementation</b></summary>
+
+<br/>
+
+| Challenge | Engineering solution |
+|:---|:---|
+| Duplicate transactions | Window function deduplication |
+| Mixed date formats | Multi-format date parsing |
+| Missing transaction amounts | Data validation and quarantine |
+| Inconsistent statuses | Standardisation |
+| Invalid customer references | Referential validation |
+| Source traceability | Audit columns |
+| Data reliability | Assertion-based quality checks |
+| Governance | Unity Catalog |
+
+### Pipeline notebooks
+
+| Stage | Implementation |
+|:---|:---|
+| 🟤 Bronze | Raw ingestion with audit metadata |
+| ⚪ Silver | Cleansing, deduplication and quarantine |
+| 🟡 Gold | Business-level aggregations |
+| 🟢 Quality | Automated validation checks |
+
+</details>
+
+<br/>
+
+**Technology stack**
+
+`Databricks` `PySpark` `Delta Lake` `SQL` `Unity Catalog` `Medallion Architecture`
+
+<br/>
+
+<div align="center">
+
+<a href="https://github.com/Manidathu1/banking-transactions-lakehouse">
+  <img src="https://img.shields.io/badge/EXPLORE_PROJECT_↗-0F766E?style=for-the-badge&logo=github&logoColor=white" alt="Explore Project"/>
+</a>
+&nbsp;
+<a href="https://github.com/Manidathu1/banking-transactions-lakehouse/tree/main/notebooks">
+  <img src="https://img.shields.io/badge/VIEW_NOTEBOOKS-62528A?style=for-the-badge&logo=jupyter&logoColor=white" alt="View Notebooks"/>
+</a>
+&nbsp;
+<a href="https://github.com/Manidathu1/banking-transactions-lakehouse/tree/main/data">
+  <img src="https://img.shields.io/badge/EXPLORE_DATASET-164E63?style=for-the-badge&logo=databricks&logoColor=white" alt="Explore Dataset"/>
+</a>
+
+</div>
+
+<br/>
+
+---
+
+### 02 — FMCG Data Engineering Lakehouse
 
 <img src="https://img.shields.io/badge/PERSONAL_PROJECT-0F766E?style=flat-square" alt="Personal project"/>
 <img src="https://img.shields.io/badge/ARCHITECTURE-MEDALLION-8A632D?style=flat-square&labelColor=0E151B" alt="Medallion architecture"/>
@@ -661,7 +801,7 @@ flowchart TD
 
 <br/>
 
-### 02 — Interactive Data Engineering Portfolio
+### 03 — Interactive Data Engineering Portfolio
 
 A personal portfolio designed around data engineering concepts, featuring an interactive lakehouse, architecture visualisations and pipeline-inspired theme switching.
 
@@ -692,7 +832,7 @@ A personal portfolio designed around data engineering concepts, featuring an int
 
 <br/>
 
-### 03 — Weather Forecasting
+### 04 — Weather Forecasting
 
 A machine learning project developed during my Data Science internship at upGrad Campus.
 
@@ -883,7 +1023,13 @@ Jalandhar, Punjab · 2020–2024
 
 <div align="center">
 
-<img width="100%" src="https://github-profile-trophy.vercel.app/?username=Manidathu1&theme=nord&no-frame=true&no-bg=true&margin-w=10&margin-h=10&column=4&rank=SECRET,SSS,SS,S,AAA,AA,A,B,C" alt="GitHub achievement trophies"/>
+<img width="100%"
+     src="https://github-trophies.devomb.com/?username=Manidathu1&theme=nord&column=4&margin-w=10&margin-h=10&no-frame=true"
+     alt="GitHub Achievement Trophies"/>
+
+<br/><br/>
+
+<sub>EXPERIENCE · REPOSITORIES · STARS · COMMITS · CONTRIBUTIONS</sub>
 
 </div>
 
