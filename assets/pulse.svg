@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg"
      xmlns:xlink="http://www.w3.org/1999/xlink"
-     viewBox="0 0 1200 400"
+     viewBox="0 -90 1200 490"
      width="1200"
-     height="400">
+     height="490">
 
   <title>AM Intelligence Engine</title>
 
@@ -277,6 +277,184 @@
   <rect width="1200"
         height="400"
         fill="url(#dots)"/>
+
+<!-- ============================================== -->
+<!-- INTEGRATED AI NAVIGATION CIRCUITS              -->
+<!-- ============================================== -->
+
+<rect x="0" y="-90"
+      width="1200" height="90"
+      fill="#030C16"/>
+
+<rect x="0" y="-90"
+      width="1200" height="90"
+      fill="url(#dots)"/>
+
+<style>
+
+  .nav-line {
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    opacity: .85;
+  }
+
+  .nav-signal {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 12 488;
+    filter: url(#glow);
+  }
+
+  @media(prefers-reduced-motion:no-preference){
+
+    .nav-signal {
+      animation: navFlow 4s linear infinite;
+    }
+
+    .signal2 {
+      animation-delay: -.7s;
+    }
+
+    .signal3 {
+      animation-delay: -1.4s;
+    }
+
+    .signal4 {
+      animation-delay: -2.1s;
+    }
+
+    .signal5 {
+      animation-delay: -2.8s;
+    }
+
+    .signal6 {
+      animation-delay: -3.5s;
+    }
+
+  }
+
+  @keyframes navFlow {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -500;
+    }
+  }
+
+</style>
+
+<!-- Portfolio connection -->
+
+<path id="navPortfolio"
+      class="nav-line"
+      stroke="#65D6BE"
+      d="M150 -90V-77
+         L190 -37
+         H480
+         L541 38"/>
+
+<!-- Impact connection -->
+
+<path id="navImpact"
+      class="nav-line"
+      stroke="#92C5FF"
+      d="M336 -90V-80
+         L362 -54
+         H505
+         L555 24"/>
+
+<!-- Projects connection -->
+
+<path id="navProjects"
+      class="nav-line"
+      stroke="#E9BC75"
+      d="M528 -90V-65
+         L579 -14
+         V14"/>
+
+<!-- Stack connection -->
+
+<path id="navStack"
+      class="nav-line"
+      stroke="#65D6BE"
+      d="M720 -90V-72
+         L690 -42
+         H660
+         L621 -3
+         V14"/>
+
+<!-- Analytics connection -->
+
+<path id="navAnalytics"
+      class="nav-line"
+      stroke="#B49AFF"
+      d="M912 -90V-80
+         L886 -54
+         H695
+         L645 24"/>
+
+<!-- Contact connection -->
+
+<path id="navContact"
+      class="nav-line"
+      stroke="#FFAE7A"
+      d="M1104 -90V-77
+         L1064 -37
+         H720
+         L659 38"/>
+
+<!-- Animated data signals -->
+
+<path class="nav-signal"
+      stroke="#A7FFEB"
+      d="M150 -90V-77L190 -37H480L541 38"/>
+
+<path class="nav-signal signal2"
+      stroke="#D6EAFF"
+      d="M336 -90V-80L362 -54H505L555 24"/>
+
+<path class="nav-signal signal3"
+      stroke="#FFE5AC"
+      d="M528 -90V-65L579 -14V14"/>
+
+<path class="nav-signal signal4"
+      stroke="#A7FFEB"
+      d="M720 -90V-72L690 -42H660L621 -3V14"/>
+
+<path class="nav-signal signal5"
+      stroke="#E2D6FF"
+      d="M912 -90V-80L886 -54H695L645 24"/>
+
+<path class="nav-signal signal6"
+      stroke="#FFD5B7"
+      d="M1104 -90V-77L1064 -37H720L659 38"/>
+
+<!-- Circuit junctions -->
+
+<g filter="url(#glow)">
+
+  <circle cx="190" cy="-37" r="2.5"
+          fill="#65D6BE"/>
+
+  <circle cx="362" cy="-54" r="2.5"
+          fill="#92C5FF"/>
+
+  <circle cx="579" cy="-14" r="2.5"
+          fill="#E9BC75"/>
+
+  <circle cx="660" cy="-42" r="2.5"
+          fill="#65D6BE"/>
+
+  <circle cx="886" cy="-54" r="2.5"
+          fill="#B49AFF"/>
+
+  <circle cx="1064" cy="-37" r="2.5"
+          fill="#FFAE7A"/>
+
+</g>
 
   <!-- ================================================ -->
   <!-- ANIMATED DATA CIRCUITS                           -->
