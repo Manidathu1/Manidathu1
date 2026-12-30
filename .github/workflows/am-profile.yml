@@ -1,0 +1,100 @@
+name: AM profile refresh
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    - cron: "17 2 * * *"
+
+  push:
+    paths:
+      - ".github/workflows/am-profile.yml"
+
+concurrency:
+  group: am-profile
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+
+  render:
+
+    if: github.ref_name == github.event.repository.default_branch
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Create graphics directory
+        run: mkdir -p cards
+
+      - name: Generate GitHub statistics
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=Manidathu1&show_icons=true&hide_rank=true&hide_border=true&bg_color=0E151B&title_color=65D6BE&text_color=E2EAE8&icon_color=D9B77A
+          path: cards/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate programming language analytics
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=Manidathu1&layout=compact&langs_count=6&hide_border=true&bg_color=0E151B&title_color=65D6BE&text_color=E2EAE8
+          path: cards/languages.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: Manidathu1
+          outputs: |
+            cards/snake.svg?color_snake=#7653B5&color_dots=#EBEDF0,#BCEADF,#65D6BE,#258F7A,#12564D
+            cards/snake-dark.svg?palette=github-dark&color_snake=#D9B77A&color_dots=#18262D,#184C4B,#216C62,#3BAC97,#65D6BE
+
+      - name: Save generated graphics
+        uses: actions/upload-artifact@v4
+        with:
+          name: profile-cards
+          path: cards/*.svg
+          retention-days: 1
+
+  publish:
+
+    needs: render
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+
+      - name: Checkout profile repository
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Retrieve generated graphics
+        uses: actions/download-artifact@v4
+        with:
+          name: profile-cards
+          path: assets/generated
+
+      - name: Publish only the four profile graphics
+        run: |
+          for file in stats languages snake snake-dark; do
+            test -s "assets/generated/$file.svg"
+            grep -q '<svg' "assets/generated/$file.svg"
+            git add "assets/generated/$file.svg"
+          done
+
+          if git diff --cached --quiet; then exit 0; fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git commit -m "Refresh profile graphics"
+          git push
