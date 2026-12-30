@@ -1,0 +1,487 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1200 400"
+     width="1200"
+     height="400">
+
+  <title>AM Intelligence Engine</title>
+
+  <desc>
+    Animated data lakehouse powering an artificial intelligence
+    processor and neural network.
+  </desc>
+
+  <!-- ================================================ -->
+  <!-- ANIMATION ENGINE                                 -->
+  <!-- ================================================ -->
+
+  <style>
+
+    .trace {
+      fill: none;
+      stroke-width: 1.2;
+      stroke-linejoin: round;
+    }
+
+    .pulse {
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 22 298;
+      filter: url(#glow);
+    }
+
+    .nodes {
+      fill: #FAF4FF;
+      stroke: #C499FF;
+      stroke-width: 1.3;
+      filter: url(#glow);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+
+      .pulse {
+        animation: flow 4s linear infinite;
+      }
+
+      .out {
+        animation-duration: 3s;
+        animation-delay: -1s;
+      }
+
+      .chip {
+        animation: float 4s ease-in-out infinite;
+      }
+
+      .lit {
+        animation: light 2.6s ease-in-out infinite;
+      }
+
+      .later {
+        animation-delay: -1.3s;
+      }
+
+      .rise {
+        animation: up 1.8s linear infinite;
+      }
+
+    }
+
+    @keyframes flow {
+      to {
+        stroke-dashoffset: -320;
+      }
+    }
+
+    @keyframes up {
+      to {
+        stroke-dashoffset: -48;
+      }
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes light {
+      0%, 100% {
+        opacity: .48;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+  </style>
+
+  <!-- ================================================ -->
+  <!-- GRADIENTS AND COMPONENTS                         -->
+  <!-- ================================================ -->
+
+  <defs>
+
+    <!-- Obsidian background -->
+
+    <radialGradient id="sky">
+      <stop stop-color="#102036"/>
+      <stop offset="1" stop-color="#030C16"/>
+    </radialGradient>
+
+    <!-- Technical background grid -->
+
+    <pattern id="dots"
+             width="12"
+             height="12"
+             patternUnits="userSpaceOnUse">
+
+      <circle cx="2"
+              cy="2"
+              r=".6"
+              fill="#65D6BE"
+              opacity=".32"/>
+
+    </pattern>
+
+    <!-- Neural connection gradient -->
+
+    <linearGradient id="wire">
+      <stop stop-color="#CB94FF"/>
+      <stop offset="1" stop-color="#87F6FF"/>
+    </linearGradient>
+
+    <!-- AI processor energy -->
+
+    <radialGradient id="core">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".48" stop-color="#DCB6FF"/>
+      <stop offset="1" stop-color="#9952ED"/>
+    </radialGradient>
+
+    <!-- Cinematic glow -->
+
+    <filter id="glow"
+            x="-60%"
+            y="-60%"
+            width="220%"
+            height="220%">
+
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+
+    </filter>
+
+    <!-- Incoming data streams -->
+
+    <path id="input"
+          d="M-80 231H260L340 308H505
+             M-40 248H257L328 318H483
+             M0 265H254L317 327H486
+             M-120 282H251L306 337H505
+             M-160 298H242L286 337H331"/>
+
+    <!-- Outgoing intelligence streams -->
+
+    <path id="output"
+          d="M650 154H795L803 150H962L983 136H1240
+             M650 160H883L906 179H930
+             M650 165H778L807 137H887L910 119H933
+             M652 157H1220"/>
+
+    <!-- Reusable isometric glass platform -->
+
+    <g id="plate"
+       stroke="currentColor"
+       stroke-linejoin="round">
+
+      <path d="M-130 0 0-51 130 0 0 51Z"
+            fill="#101722"/>
+
+      <path d="M-130 0 0-51 130 0 0 51Z"
+            fill="currentColor"
+            fill-opacity=".24"/>
+
+      <path d="M-130 0 0 51 130 0V5L0 56 -130 5Z"
+            fill="currentColor"
+            fill-opacity=".76"
+            filter="url(#glow)"/>
+
+      <path d="M-130 0 0 51 130 0"
+            stroke="#FFFFFF"
+            fill="none"/>
+
+    </g>
+
+    <!-- AI processor connection pins -->
+
+    <g id="pins"
+       stroke="#F9D581"
+       stroke-width="3"
+       stroke-dasharray="1.6 4">
+
+      <path d="M-56 0 0 23 56 0 0-23Z"
+            fill="none"/>
+
+    </g>
+
+    <!-- ============================================== -->
+    <!-- NEURAL NETWORK HEMISPHERE                      -->
+    <!-- ============================================== -->
+
+    <g id="half">
+
+      <!-- Neural connections -->
+
+      <path class="trace"
+            stroke="url(#wire)"
+            d="M-8 25-21 14-45 24-59 38-69 53-77 76-65 92-54 105-24 113-8 101Z
+               M-45 24-22 39-8 25
+               M-21 14-22 39-48 56-59 38
+               M-69 53-48 56-54 84-77 76
+               M-65 92-54 84-24 90-8 101
+               M-54 105-24 90-24 113
+               M-8 66-22 39
+               M-8 66-22 68-48 56
+               M-22 68-24 90-8 66
+               M-54 84-54 105"/>
+
+      <!-- Animated neural nodes -->
+
+      <g class="nodes">
+
+        <g class="lit">
+
+          <circle cx="-21" cy="14" r="3"/>
+          <circle cx="-59" cy="38" r="2.4"/>
+          <circle cx="-48" cy="56" r="3.3"/>
+          <circle cx="-77" cy="76" r="2.8"/>
+          <circle cx="-24" cy="90" r="2.6"/>
+          <circle cx="-8" cy="101" r="2.3"/>
+          <circle cx="-54" cy="105" r="2.5"/>
+
+        </g>
+
+        <g class="lit later">
+
+          <circle cx="-8" cy="25" r="2.2"/>
+          <circle cx="-45" cy="24" r="2.7"/>
+          <circle cx="-22" cy="39" r="2.8"/>
+          <circle cx="-69" cy="53" r="2.8"/>
+          <circle cx="-8" cy="66" r="2.3"/>
+          <circle cx="-22" cy="68" r="2.6"/>
+          <circle cx="-54" cy="84" r="3"/>
+          <circle cx="-65" cy="92" r="2.2"/>
+          <circle cx="-24" cy="113" r="3"/>
+
+        </g>
+
+      </g>
+
+    </g>
+
+  </defs>
+
+  <!-- ================================================ -->
+  <!-- BACKGROUND                                       -->
+  <!-- ================================================ -->
+
+  <rect width="1200"
+        height="400"
+        fill="url(#sky)"/>
+
+  <rect width="1200"
+        height="400"
+        fill="url(#dots)"/>
+
+  <!-- ================================================ -->
+  <!-- ANIMATED DATA CIRCUITS                           -->
+  <!-- ================================================ -->
+
+  <g class="trace">
+
+    <!-- Incoming data -->
+
+    <use xlink:href="#input"
+         stroke="#65D6BE"/>
+
+    <use xlink:href="#input"
+         stroke="#99FFE2"
+         class="pulse"/>
+
+    <!-- Outgoing intelligence -->
+
+    <use xlink:href="#output"
+         stroke="url(#wire)"/>
+
+    <use xlink:href="#output"
+         stroke="#E0CCFF"
+         class="pulse out"/>
+
+  </g>
+
+  <!-- Circuit endpoints -->
+
+  <g class="nodes">
+
+    <circle cx="933" cy="119" r="2.5"/>
+    <circle cx="930" cy="179" r="2.5"/>
+
+  </g>
+
+  <!-- ================================================ -->
+  <!-- CENTRAL INTELLIGENCE ENGINE                      -->
+  <!-- ================================================ -->
+
+  <g transform="translate(600 0)">
+
+    <!-- ============================================== -->
+    <!-- LAYER 01 / BRONZE                              -->
+    <!-- ============================================== -->
+
+    <use xlink:href="#plate"
+         y="322"
+         color="#FFAE7A"/>
+
+    <!-- Raw data waveform -->
+
+    <g class="trace" stroke="#FFC79B">
+
+      <path d="M-92 322
+               Q-65 308-25 326
+               T40 327
+               Q65 313 92 322
+               L0 358Z"/>
+
+      <path d="M-75 318V329
+               M-60 318V334
+               M-45 320V340
+               M-30 325V346
+               M-15 331V352
+               M0 334V358
+               M15 334V352
+               M30 331V346
+               M45 325V340
+               M60 320V334
+               M75 318V329"/>
+
+    </g>
+
+    <!-- ============================================== -->
+    <!-- LAYER 02 / SILVER                              -->
+    <!-- ============================================== -->
+
+    <use xlink:href="#plate"
+         y="264"
+         color="#AECFFF"/>
+
+    <!-- Data transformation symbols -->
+
+    <path class="trace"
+          stroke="#CCE6FF"
+          d="M-75 264 0 294 75 264
+             M-87 264-75 259-63 264-75 269Z
+             M-15 294 0 288 15 294 0 300Z
+             M63 264 75 259 87 264 75 269Z"/>
+
+    <!-- ============================================== -->
+    <!-- LAYER 03 / GOLD                                -->
+    <!-- ============================================== -->
+
+    <use xlink:href="#plate"
+         y="207"
+         color="#FFDA85"/>
+
+    <!-- Analytics architecture -->
+
+    <path class="trace"
+          stroke="#FFF0BE"
+          d="M-75 207 0 177 75 207 0 237Z
+             M-46 207 0 189 46 207 0 225Z
+             M-17 207 0 200 17 207 0 214Z"/>
+
+    <!-- ============================================== -->
+    <!-- VERTICAL DATA TRANSFER                         -->
+    <!-- ============================================== -->
+
+    <path id="links"
+          d="M-75 320V207
+             M75 320V207
+             M0 294V161
+             M-28 207V161
+             M28 207V161"
+          stroke="#CFA7FF"
+          opacity=".55"/>
+
+    <use xlink:href="#links"
+         class="rise"
+         stroke-dasharray="8 40"
+         stroke-width="2"/>
+
+    <!-- Processing indicators -->
+
+    <g class="nodes">
+
+      <circle cx="-75" cy="207" r="2"/>
+      <circle cx="75" cy="207" r="2"/>
+      <circle cy="207" r="2"/>
+
+    </g>
+
+    <!-- ============================================== -->
+    <!-- FLOATING AI PROCESSOR                          -->
+    <!-- ============================================== -->
+
+    <g class="chip">
+
+      <g transform="translate(0 156)">
+
+        <!-- Processor pins -->
+
+        <use xlink:href="#pins" y="6"/>
+
+        <!-- Processor base -->
+
+        <path d="M-52 0 0-21 52 0V6L0 27 -52 6Z"
+              fill="#252341"
+              stroke="#B99ADE"/>
+
+        <!-- Processor surface -->
+
+        <path d="M-52 0 0-21 52 0 0 21Z"
+              fill="#504476"
+              stroke="#CCB8FF"/>
+
+        <use xlink:href="#pins"/>
+
+        <!-- Pulsating AI core -->
+
+        <path class="lit"
+              d="M-36 0 0-14 36 0 0 14Z"
+              fill="url(#core)"
+              stroke="#EEDCFF"
+              filter="url(#glow)"/>
+
+      </g>
+
+    </g>
+
+    <!-- ============================================== -->
+    <!-- NEURAL ENERGY BEAMS                            -->
+    <!-- ============================================== -->
+
+    <path id="beam"
+          d="M-24 153V113
+             M-16 151V107
+             M-8 155V101
+             M8 155V101
+             M16 151V107
+             M24 153V113"
+          stroke="#D9ADFF"
+          opacity=".65"/>
+
+    <use xlink:href="#beam"
+         class="rise"
+         stroke-dasharray="10 38"
+         stroke-width="2"/>
+
+    <!-- ============================================== -->
+    <!-- ARTIFICIAL INTELLIGENCE BRAIN                  -->
+    <!-- ============================================== -->
+
+    <!-- Left hemisphere -->
+
+    <use xlink:href="#half"/>
+
+    <!-- Right hemisphere -->
+
+    <use xlink:href="#half"
+         transform="scale(-1 1)"/>
+
+  </g>
+
+</svg>
