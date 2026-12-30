@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="960"
+     height="88"
+     viewBox="0 0 960 88">
+
+  <title>AM — End of pipeline</title>
+
+  <style>
+
+    @media (prefers-reduced-motion: no-preference) {
+      .light {
+        animation: run 5s linear infinite;
+      }
+    }
+
+    @keyframes run {
+      to {
+        stroke-dashoffset: -1000;
+      }
+    }
+
+  </style>
+
+  <rect width="960"
+        height="88"
+        rx="12"
+        fill="#0E151B"/>
+
+  <path id="line"
+        d="M0 44H105L120 20 135 68 150 44H305M655 44H810L825 20 840 68 855 44H960"
+        fill="none"
+        stroke="#326562"
+        stroke-width="2"/>
+
+  <use xlink:href="#line"
+       class="light"
+       style="stroke-dasharray:26 224;filter:brightness(2.4)"/>
+
+  <text x="480"
+        y="51"
+        text-anchor="middle"
+        font-family="monospace"
+        font-size="20"
+        letter-spacing="2"
+        fill="#D9B77A">
+    AM / END OF PIPELINE
+  </text>
+
+</svg>
