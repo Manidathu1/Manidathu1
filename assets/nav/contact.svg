@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="192" height="76" viewBox="0 0 192 76">
+
+  <rect width="192" height="76" fill="#030C16"/>
+
+  <defs>
+    <filter id="glow" x="-100%" y="-100%"
+            width="300%" height="300%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <style>
+    @media(prefers-reduced-motion:no-preference){
+      .pulse{animation:pulse 2s infinite}
+    }
+    @keyframes pulse{50%{opacity:.3}}
+  </style>
+
+  <text x="96" y="34"
+        font-family="Arial,sans-serif"
+        font-size="21"
+        font-weight="700"
+        text-anchor="middle"
+        fill="#F0F6FC">Contact</text>
+
+  <path d="M0 55H148L165 38H180"
+        stroke="#FFAE7A"
+        stroke-width="1.5"
+        fill="none"/>
+
+  <path d="M96 55V76"
+        stroke="#FFAE7A"
+        stroke-width="1.5"/>
+
+  <circle cx="96" cy="55" r="11"
+          fill="#FFAE7A"
+          filter="url(#glow)"
+          class="pulse"/>
+
+  <circle cx="96" cy="55" r="5"
+          fill="#FFD5B7"/>
+
+  <circle cx="180" cy="38" r="9"
+          fill="#65D6BE"
+          filter="url(#glow)"
+          class="pulse"/>
+
+  <circle cx="180" cy="38" r="4"
+          fill="#A7FFEB"/>
+
+</svg>
